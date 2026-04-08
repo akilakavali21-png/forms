@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tally Counter</title>
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(to right, #d66aad, #a73ac8);
+}
+
+.card{
+    background:#f4f4f6;
+    padding:40px 35px;
+    border-radius:20px;
+    text-align:center;
+    width:320px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.title{
+    letter-spacing:2px;
+    font-size:14px;
+    color:#6b7280;
+    margin-bottom:20px;
+}
+
+.count{
+    font-size:80px;
+    color:#10b981;
+    margin-bottom:25px;
+    height:90px;
+}
+
+.btn-group{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.btn{
+    width:48%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#e5e7eb;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 4px 6px rgba(0,0,0,0.1);
+}
+
+.reset{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#e5e7eb;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 4px 6px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h4 class="title">TALLY COUNTER</h4>
+
+        <h1 id="count" class="count">0</h1>
+
+        <div class="btn-group">
+            <button id="minus" class="btn">− Minus</button>
+            <button id="plus" class="btn">+ Plus</button>
+        </div>
+
+        <button id="reset" class="reset">⟳ Reset Counter</button>
+    </div>
+</div>
+
+<script>
+    let count = 0;
+
+let countDisplay = document.getElementById("count");
+let plusBtn = document.getElementById("plus");
+let minusBtn = document.getElementById("minus");
+let resetBtn = document.getElementById("reset");
+
+plusBtn.addEventListener("click", function(){
+    count++;
+    countDisplay.textContent = count;
+});
+
+minusBtn.addEventListener("click", function(){
+    count--;
+    countDisplay.textContent = count;
+});
+
+resetBtn.addEventListener("click", function(){
+    count = 0;
+    countDisplay.textContent = count;
+});
+</script>
+</body>
+</html>
